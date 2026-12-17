@@ -1,0 +1,22 @@
+name: Feature request
+description: Suggest a new method, design, gene set source, output or option.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Analysis need
+      description: What analysis do you want to run that the pipeline cannot do today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed option or behaviour
+      description: How it would look on the command line or in the configuration file.
+      render: bash
+  - type: textarea
+    id: references
+    attributes:
+      label: Method references
+      description: Papers or package documentation for the method, if any.

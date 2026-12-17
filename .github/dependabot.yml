@@ -1,0 +1,11 @@
+# Keeps the GitHub Actions used in CI up to date (one pull request per week at most).
+# The conda environment is pinned on purpose and is updated by hand with a new validation.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]

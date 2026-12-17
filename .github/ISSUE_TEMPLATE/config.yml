@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Manual
+    url: https://github.com/bbalog87/rnaseq-pipeline/blob/main/docs/MANUAL.md
+    about: Installation, options, designs, outputs and troubleshooting.

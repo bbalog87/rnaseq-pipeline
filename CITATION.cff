@@ -1,6 +1,13 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below, together with the methods it runs (see docs/MANUAL.md, References)."
 title: "rnaseq-pipeline: raw RNA-Seq counts to differential expression, gene set enrichment and a report"
+type: software
+abstract: >-
+  R command-line pipeline for bulk RNA-Seq count data: input checks, filtering and quality
+  control, differential expression with DESeq2, edgeR or limma-voom, gene set enrichment
+  (GSEA and over-representation analysis) and an HTML, Word or PDF report with a methods
+  paragraph written from the options used. Every run records software versions, options
+  and MD5 checksums of all inputs and outputs. Runs on Linux, macOS, WSL, Apptainer and SLURM.
 version: 1.0.0
 date-released: 2026-12-17
 license: MIT
@@ -15,3 +22,8 @@ keywords:
   - edgeR
   - limma
   - gene set enrichment
+  - GSEA
+  - transcriptomics
+  - bioinformatics
+  - reproducible research
+  - Bioconductor
