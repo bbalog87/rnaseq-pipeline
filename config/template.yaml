@@ -1,0 +1,54 @@
+# rnaseq_pipeline configuration template. Every option of --help can be set here
+# (use - or _ in the names). Command-line options override this file.
+# Relative paths are relative to this file.
+
+# ---- inputs (required) ----
+counts: path/to/counts.tsv.gz           # genes x samples, raw counts
+samples: path/to/samples.csv            # one row per sample
+sample_column: sample_id
+# annotation: path/to/gene_annotation.csv  # gene ID, symbol (if the table has Ensembl IDs)
+# sample_filter: "tissue == 'Tumor'"
+# exclude_samples: S12,S17               # or @excluded.txt
+
+# ---- design ----
+group: condition
+reference: Control
+test: Treated                            # or: contrasts: all | pairwise | "B-A,C-A"
+# covariates: sex,batch
+# pair_by: patient
+
+# ---- filtering ----
+filter: filterbyexpr                     # filterbyexpr | cpm | none
+min_count: 10
+min_total_count: 15
+min_prop: 0.7
+
+# ---- statistics ----
+method: deseq2                           # deseq2 | edger | limma
+fdr: 0.05
+lfc: 1
+lfc_test: false                          # true: test against |log2 FC| > lfc
+shrink: apeglm                           # deseq2 only: apeglm | ashr | normal | none
+limma_weights: false
+
+# ---- enrichment ----
+genesets: hallmark                       # hallmark (bundled MSigDB Hallmark) | my_sets.gmt,other.gmt | none
+# msigdb: C2:CP:REACTOME,C5:GO:BP          # fetched with msigdbr (internet on first use)
+# species: Homo sapiens                  # for msigdb, e.g. Mus musculus
+gsea_rank: stat
+gsea_min_size: 15
+gsea_max_size: 500
+enrich_fdr: 0.05
+ora: false
+
+# ---- output ----
+outdir: rnaseq_results
+title: ""
+fig_format: png                          # png,pdf,svg
+dpi: 300
+report: auto                             # auto | quarto | html | none
+formats: html,docx,pdf
+
+# ---- run ----
+threads: 0                               # 0 = $SLURM_CPUS_PER_TASK or 1
+seed: 2026

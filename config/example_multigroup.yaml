@@ -1,0 +1,14 @@
+# Example: three histologies of non-small cell lung cancer (GEO GSE81089 tumours), every subtype
+# compared with adenocarcinoma, adjusted for sex, edgeR.
+#   Rscript rnaseq_pipeline.R --config config/example_multigroup.yaml --outdir results_histology
+counts: ../test_data/GSE81089_NSCLC_counts.tsv.gz
+samples: ../test_data/GSE81089_NSCLC_samples.csv
+annotation: ../test_data/GSE81089_gene_annotation.csv
+sample_filter: "tissue == 'Tumor'"
+group: histology
+reference: Adenocarcinoma
+contrasts: all
+covariates: sex
+method: edger
+genesets: hallmark
+title: "NSCLC histologies compared with adenocarcinoma (GSE81089)"

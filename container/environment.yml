@@ -1,0 +1,35 @@
+# Conda environment for rnaseq_pipeline, pinned to the versions the release was validated with
+# (R 4.4.3, Bioconductor 3.20). The Apptainer image is built from its lock file.
+#
+#   mamba env create -f container/environment.yml      # or: micromamba create -f ...
+#   conda activate rnaseq-pipeline
+#   Rscript rnaseq_pipeline.R --check
+#
+# For a byte-identical environment on linux-64 use the explicit lock file instead:
+#   mamba create -n rnaseq-pipeline --file container/conda-linux-64.lock
+name: rnaseq-pipeline
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - r-base=4.4.3
+  # statistics (Bioconductor 3.20)
+  - bioconductor-deseq2=1.46.0
+  - bioconductor-edger=4.4.0
+  - bioconductor-limma=3.62.1
+  - bioconductor-apeglm=1.28.0
+  - bioconductor-fgsea=1.32.2
+  - bioconductor-biocparallel=1.40.0
+  - r-ashr=2.2_63
+  # gene sets (optional --msigdb)
+  - r-msigdbr=26.1.1
+  # figures, input and output
+  - r-ggplot2=4.0.5
+  - r-ggrepel=0.9.8
+  - r-pheatmap=1.0.13
+  - r-matrixstats=1.5.0
+  - r-jsonlite=2.0.0
+  - r-yaml=2.3.12
+  # reports (HTML, Word; PDF through Typst, no LaTeX)
+  - quarto=1.11.9

@@ -1,0 +1,18 @@
+# results of runs and tests
+results*/
+rnaseq_results/
+validation/
+public_data_runs/
+tests/test_results.csv
+*.sif
+
+# R and editors
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+.quarto/
+.DS_Store
+.vscode/
+.idea/
+validation_sif/

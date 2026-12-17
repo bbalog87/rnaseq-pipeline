@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below, together with the methods it runs (see docs/MANUAL.md, References)."
+title: "rnaseq-pipeline: raw RNA-Seq counts to differential expression, gene set enrichment and a report"
+version: 1.0.0
+date-released: 2026-12-17
+license: MIT
+repository-code: "https://github.com/bbalog87/rnaseq-pipeline"
+authors:
+  - family-names: Nguinkal
+    given-names: Julien Alban
+keywords:
+  - RNA-Seq
+  - differential expression
+  - DESeq2
+  - edgeR
+  - limma
+  - gene set enrichment

@@ -1,0 +1,14 @@
+#!/bin/bash
+# Command inside the container image.
+#   rnaseq-pipeline [pipeline options]      run the pipeline (see --help)
+#   rnaseq-pipeline validate [options]      tests/validate_install.R: the three reference analyses
+#   rnaseq-pipeline test                    tests/run_tests.R: the test suite
+#   rnaseq-pipeline public-data [options]   tests/run_public_data.R: every dataset with every method
+set -euo pipefail
+APP=${RNASEQ_PIPELINE_HOME:-/opt/rnaseq-pipeline}
+case "${1:-}" in
+  validate)    shift; exec Rscript "$APP/tests/validate_install.R" "$@" ;;
+  test)        shift; exec Rscript "$APP/tests/run_tests.R" "$@" ;;
+  public-data) shift; exec Rscript "$APP/tests/run_public_data.R" "$@" ;;
+  *)           exec Rscript "$APP/rnaseq_pipeline.R" "$@" ;;
+esac

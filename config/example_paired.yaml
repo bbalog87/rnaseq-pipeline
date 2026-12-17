@@ -1,0 +1,13 @@
+# Example: lung adenocarcinoma vs matched normal lung, 27 patients (GEO GSE87340), paired design, DESeq2.
+# Paths are relative to this file. From the repository folder:
+#   Rscript rnaseq_pipeline.R --config config/example_paired.yaml --outdir results_paired
+counts: ../test_data/GSE87340_LUAD_paired_counts.tsv.gz
+samples: ../test_data/GSE87340_LUAD_paired_samples.csv
+group: tissue
+reference: Normal
+test: Tumor
+pair_by: patient
+method: deseq2
+genesets: hallmark
+ora: true
+title: "Lung adenocarcinoma vs matched normal lung (GSE87340)"

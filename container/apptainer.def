@@ -1,0 +1,63 @@
+# rnaseq-pipeline image for Apptainer / Singularity (laptops, servers, HPC).
+#
+# Build from the repository folder (root, or --fakeroot where the cluster allows it):
+#   sudo apptainer build rnaseq-pipeline.sif container/apptainer.def
+# Or pull a released image (published by GitHub Actions for version tags):
+#   apptainer pull rnaseq-pipeline.sif oras://ghcr.io/bbalog87/rnaseq-pipeline:1.0.0
+# Run:
+#   apptainer run rnaseq-pipeline.sif --check
+#   apptainer run rnaseq-pipeline.sif --config my_project.yaml --threads 8 --outdir results
+#   apptainer run rnaseq-pipeline.sif validate --outdir validation   # reference analyses
+#   apptainer run rnaseq-pipeline.sif test                           # test suite
+#
+# The software comes from the explicit lock file (container/conda-linux-64.lock), the same
+# environment that the test suite and the validation were run in. The base layer is the
+# micromamba image, used only for its micromamba program; no Docker installation is needed.
+
+Bootstrap: docker
+From: mambaorg/micromamba:2.10.0-debian12-slim
+
+%labels
+    Title rnaseq-pipeline
+    Version 1.0.0
+    Author Julien Alban Nguinkal
+    License MIT
+    Source https://github.com/bbalog87/rnaseq-pipeline
+    Description Raw RNA-Seq counts to differential expression, gene set enrichment and a report. For research use only.
+
+%files
+    container/conda-linux-64.lock /tmp/conda.lock
+    rnaseq_pipeline.R /opt/rnaseq-pipeline/rnaseq_pipeline.R
+    R /opt/rnaseq-pipeline/R
+    genesets /opt/rnaseq-pipeline/genesets
+    config /opt/rnaseq-pipeline/config
+    tests /opt/rnaseq-pipeline/tests
+    test_data /opt/rnaseq-pipeline/test_data
+    VERSION /opt/rnaseq-pipeline/VERSION
+    container/rnaseq-pipeline /usr/local/bin/rnaseq-pipeline
+
+%post
+    export MAMBA_ROOT_PREFIX=/opt/conda
+    micromamba install -y -p /opt/conda --file /tmp/conda.lock
+    micromamba clean --all --yes
+    rm -f /tmp/conda.lock
+    chmod -R a+rX /opt/rnaseq-pipeline
+    chmod 755 /usr/local/bin/rnaseq-pipeline /opt/rnaseq-pipeline/rnaseq_pipeline.R
+    # fail the build if a package is missing
+    PATH=/opt/conda/bin:$PATH Rscript /opt/rnaseq-pipeline/rnaseq_pipeline.R --check
+
+%environment
+    export PATH=/opt/conda/bin:$PATH
+    export LANG=C.UTF-8 LC_ALL=C.UTF-8
+
+%runscript
+    exec /usr/local/bin/rnaseq-pipeline "$@"
+
+%test
+    Rscript /opt/rnaseq-pipeline/rnaseq_pipeline.R --check
+
+%help
+    rnaseq-pipeline 1.0.0
+      apptainer run rnaseq-pipeline.sif --help        all pipeline options
+      apptainer run rnaseq-pipeline.sif validate      reference analyses
+      apptainer run rnaseq-pipeline.sif test          test suite

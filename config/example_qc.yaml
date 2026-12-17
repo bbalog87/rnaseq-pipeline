@@ -1,0 +1,14 @@
+# Example: tumour vs normal lung, paired by patient and adjusted for the extraction batch, limma-voom.
+# Data: test_data/qc_example_*, derived from GSE87340 with known quality problems already corrected
+# (21 samples; 18 remain in the paired analysis).
+#   Rscript rnaseq_pipeline.R --config config/example_qc.yaml --outdir results_qc
+counts: ../test_data/qc_example_counts.tsv.gz
+samples: ../test_data/qc_example_samples.csv
+group: tissue
+reference: Normal
+test: Tumor
+pair_by: patient
+covariates: batch
+method: limma
+genesets: hallmark
+title: "Tumour vs normal, paired, adjusted for batch (QC example data)"
