@@ -1,0 +1,66 @@
+name: Bug report
+description: The pipeline stopped with an error, gave a wrong result, or did not install.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please check the [troubleshooting table](https://github.com/bbalog87/rnaseq-pipeline/blob/main/docs/MANUAL.md#14-troubleshooting) first.
+        Do not attach count tables or sample sheets that contain confidential or patient data.
+  - type: input
+    id: version
+    attributes:
+      label: Pipeline version
+      description: Contents of the `VERSION` file, or the release tag.
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: Installation
+      options:
+        - Conda / mamba (container/environment.yml)
+        - Conda from the lock file (container/conda-linux-64.lock)
+        - Apptainer / Singularity image
+        - My own R installation
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      placeholder: "Ubuntu 24.04, WSL2, macOS 15, SLURM cluster ..."
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command
+      description: The full command, or the configuration file you used (`logs/config_used.yaml`).
+      render: bash
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Error message and log
+      description: The message on screen and the last 50 lines of `logs/pipeline.log`.
+      render: text
+  - type: textarea
+    id: check
+    attributes:
+      label: Output of `Rscript rnaseq_pipeline.R --check`
+      render: text
+  - type: checkboxes
+    id: tests
+    attributes:
+      label: Checks
+      options:
+        - label: "`Rscript tests/validate_install.R` passes on this installation (or I could not run it)."

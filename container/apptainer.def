@@ -34,6 +34,8 @@ From: mambaorg/micromamba:2.10.0-debian12-slim
     tests /opt/rnaseq-pipeline/tests
     test_data /opt/rnaseq-pipeline/test_data
     VERSION /opt/rnaseq-pipeline/VERSION
+    LICENSE /opt/rnaseq-pipeline/LICENSE
+    NOTICE /opt/rnaseq-pipeline/NOTICE
     container/rnaseq-pipeline /usr/local/bin/rnaseq-pipeline
 
 %post

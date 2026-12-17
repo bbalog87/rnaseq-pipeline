@@ -2,6 +2,14 @@
 
 All notable changes to this project are listed here. Versions follow [Semantic Versioning](https://semver.org).
 
+## [Unreleased]
+
+### Repository
+- `LICENSE` holds the MIT text only, so GitHub detects the licence; third-party terms moved to `NOTICE`. Both are copied into the Apptainer image.
+- Contributor guide (`CONTRIBUTING.md`), code of conduct, security policy, issue forms (bug report, feature request) and a pull request checklist.
+- Dependabot keeps the GitHub Actions in CI up to date.
+- README: badges, workflow diagram, citation section.
+
 ## [1.0.0] - 2026-12-17
 
 First release.

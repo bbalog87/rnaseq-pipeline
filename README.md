@@ -1,12 +1,32 @@
 # rnaseq-pipeline
 
 [![CI](https://github.com/bbalog87/rnaseq-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/bbalog87/rnaseq-pipeline/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/bbalog87/rnaseq-pipeline?label=release)](https://github.com/bbalog87/rnaseq-pipeline/releases/latest)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+[![R 4.4](https://img.shields.io/badge/R-4.4-276DC3.svg?logo=r&logoColor=white)](container/environment.yml)
+[![Bioconductor 3.20](https://img.shields.io/badge/Bioconductor-3.20-1a81c2.svg)](https://bioconductor.org/news/bioc_3_20_release/)
+[![Apptainer image](https://img.shields.io/badge/Apptainer-ghcr.io-2b6cb0.svg)](https://github.com/bbalog87/rnaseq-pipeline/pkgs/container/rnaseq-pipeline)
+[![Cite](https://img.shields.io/badge/cite-CITATION.cff-555.svg)](CITATION.cff)
 
 **Raw RNA-Seq count table to differential expression, gene set enrichment and a report, in one reproducible command.**
 
 An R command-line pipeline for bulk RNA-Seq count data: input checks, filtering and quality control, differential expression with DESeq2, edgeR or limma-voom, GSEA and over-representation analysis, and an HTML/Word/PDF report with a methods paragraph written from the options used. Every run records its software versions, options and the MD5 checksum of every input and output.
 
 For research use only. Not validated for clinical or diagnostic use.
+
+## Workflow
+
+```mermaid
+flowchart LR
+    IN["Count table<br/>sample sheet<br/>(annotation)"] --> QC
+    QC["<b>qc</b><br/>input checks, design check<br/>filtering, TMM, QC figures"] --> DE
+    DE["<b>de</b><br/>DESeq2 | edgeR | limma-voom<br/>MA, volcano, heatmap"] --> EN
+    EN["<b>enrich</b><br/>GSEA (fgsea), ORA<br/>Hallmark, GMT, MSigDB"] --> RP
+    RP["<b>report</b><br/>HTML, Word, PDF<br/>methods and references"]
+    QC & DE & EN & RP -.-> LOG[("run_manifest.json<br/>versions, options<br/>MD5 checksums")]
+```
+
+Each step saves a checkpoint, so a later step can be run again with other options (`--steps enrich,report`) without repeating the earlier ones.
 
 ---
 
@@ -112,14 +132,32 @@ tests/                 test suite, validation, all-methods run
 container/             pinned conda environment, lock file, Apptainer recipe
 hpc/                   SLURM scripts (single job, job array, validation)
 docs/MANUAL.md         full manual: options, designs, methods, outputs, troubleshooting, references
+.github/               CI workflow, issue forms, pull request checklist, Dependabot
 ```
 
 ## Documentation
 
 The [manual](docs/MANUAL.md) covers installation, inputs, designs and contrasts, methods, configuration files, outputs, traceability, HPC and containers, every option, testing and troubleshooting.
 
+## Contributing
+
+Bug reports and suggestions are welcome through the [issue forms](https://github.com/bbalog87/rnaseq-pipeline/issues/new/choose). Before a pull request, see [`CONTRIBUTING.md`](CONTRIBUTING.md) for the development setup, conventions and checks. Security problems: [`SECURITY.md`](SECURITY.md).
+
 ## Licence and citation
 
-MIT licence; see [`LICENSE`](LICENSE). The bundled MSigDB gene sets are CC BY 4.0, and the test data come from public GEO series (see their READMEs). If you use the pipeline in a publication, cite the methods it ran: the report's methods paragraph lists them with references, and [`CITATION.cff`](CITATION.cff) describes the software.
+MIT licence; see [`LICENSE`](LICENSE). Third-party content keeps its own terms ([`NOTICE`](NOTICE)): the bundled MSigDB gene sets are CC BY 4.0, and the test data come from public GEO series (see their READMEs).
+
+If you use the pipeline in a publication, cite the methods it ran (the report's methods paragraph lists them with references) and the software itself. GitHub shows a "Cite this repository" button built from [`CITATION.cff`](CITATION.cff):
+
+```bibtex
+@software{nguinkal_rnaseq_pipeline_2026,
+  author  = {Nguinkal, Julien Alban},
+  title   = {rnaseq-pipeline: raw RNA-Seq counts to differential expression, gene set enrichment and a report},
+  version = {1.0.0},
+  year    = {2026},
+  url     = {https://github.com/bbalog87/rnaseq-pipeline},
+  license = {MIT}
+}
+```
 
 Author: Julien Alban Nguinkal ([@bbalog87](https://github.com/bbalog87)).
