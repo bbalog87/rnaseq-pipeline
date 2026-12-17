@@ -26,7 +26,7 @@ From: mambaorg/micromamba:2.10.0-debian12-slim
     Description Raw RNA-Seq counts to differential expression, gene set enrichment and a report. For research use only.
 
 %files
-    container/conda-linux-64.lock /tmp/conda.lock
+    container/conda-linux-64.lock /opt/conda-linux-64.lock
     rnaseq_pipeline.R /opt/rnaseq-pipeline/rnaseq_pipeline.R
     R /opt/rnaseq-pipeline/R
     genesets /opt/rnaseq-pipeline/genesets
@@ -38,9 +38,9 @@ From: mambaorg/micromamba:2.10.0-debian12-slim
 
 %post
     export MAMBA_ROOT_PREFIX=/opt/conda
-    micromamba install -y -p /opt/conda --file /tmp/conda.lock
+    micromamba install -y -p /opt/conda --file /opt/conda-linux-64.lock
     micromamba clean --all --yes
-    rm -f /tmp/conda.lock
+    rm -f /opt/conda-linux-64.lock
     chmod -R a+rX /opt/rnaseq-pipeline
     chmod 755 /usr/local/bin/rnaseq-pipeline /opt/rnaseq-pipeline/rnaseq_pipeline.R
     # fail the build if a package is missing
