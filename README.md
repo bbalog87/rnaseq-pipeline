@@ -16,15 +16,7 @@ For research use only. Not validated for clinical or diagnostic use.
 
 ## Workflow
 
-```mermaid
-flowchart LR
-    IN["Count table<br/>sample sheet<br/>(annotation)"] --> QC
-    QC["<b>qc</b><br/>input checks, design check<br/>filtering, TMM, QC figures"] --> DE
-    DE["<b>de</b><br/>DESeq2 | edgeR | limma-voom<br/>MA, volcano, heatmap"] --> EN
-    EN["<b>enrich</b><br/>GSEA (fgsea), ORA<br/>Hallmark, GMT, MSigDB"] --> RP
-    RP["<b>report</b><br/>HTML, Word, PDF<br/>methods and references"]
-    QC & DE & EN & RP -.-> LOG[("run_manifest.json<br/>versions, options<br/>MD5 checksums")]
-```
+![rnaseq-pipeline workflow: inputs, the four steps (quality control, differential expression, gene set enrichment, report), outputs, traceability files and where it runs](docs/images/workflow.svg)
 
 Each step saves a checkpoint, so a later step can be run again with other options (`--steps enrich,report`) without repeating the earlier ones.
 

@@ -29,6 +29,8 @@ For research use only. Not validated for clinical or diagnostic use.
 
 ## 1. What it does
 
+![rnaseq-pipeline workflow](images/workflow.svg)
+
 The pipeline has four steps. Each step saves a checkpoint, so a step can be run again with other options without repeating the earlier ones.
 
 | Step | What happens | Main outputs |
